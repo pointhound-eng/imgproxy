@@ -67,6 +67,8 @@ const (
 	Sharpen  = "sharpen"
 	Pixelate = "pixelate"
 
+	Brightness = "brightness"
+
 	WatermarkOpacity  = "watermark.opacity"
 	WatermarkPosition = "watermark.position"
 	WatermarkXOffset  = "watermark" + SuffixXOffset

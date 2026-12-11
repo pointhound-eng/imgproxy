@@ -67,6 +67,8 @@ func (p *Parser) applyURLOption(
 		return p.applySharpenOption(ctx, o, args)
 	case "pixelate", "pix":
 		return p.applyPixelateOption(ctx, o, args)
+	case "brightness", "br":
+		return p.applyBrightnessOption(ctx, o, args)
 	case "watermark", "wm":
 		return p.applyWatermarkOption(ctx, o, args)
 	case "strip_metadata", "sm":
