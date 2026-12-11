@@ -9,7 +9,7 @@ with the patches below on top.
 ### `brightness` processing option
 
 `brightness:%shift` (alias `br`) adds `shift` to every colour channel in sRGB and clamps the
-result. The shift is in 8-bit levels, from -255 to 255, and may be fractional. Alpha is untouched.
+result, rounding a fractional result down. The shift is in 8-bit levels, from -255 to 255, and may be fractional. Alpha is untouched.
 
 It exists to match imgix's `bri` parameter, which measured as a fixed shift of `bri × 2.56` levels
 per channel. The Cloudflare worker in the `ph` repo translates `bri=N` to `brightness:N×2.56`.

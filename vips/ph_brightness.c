@@ -37,10 +37,11 @@ ph_brightness(VipsImage *in, VipsImage **out, double shift)
   VipsImage *base = vips_image_new();
   VipsImage **t = (VipsImage **) vips_object_local_array(VIPS_OBJECT(base), 2);
 
-  /* vips_linear returns float and vips_cast truncates while clipping, so round first. */
+  /* vips_linear returns float and vips_cast truncates toward zero while clipping. imgix rounds a
+   * fractional result down, so floor first. */
   if (
       vips_linear(in, &t[0], a, b, bands, NULL) ||
-      vips_round(t[0], &t[1], VIPS_OPERATION_ROUND_RINT, NULL) ||
+      vips_round(t[0], &t[1], VIPS_OPERATION_ROUND_FLOOR, NULL) ||
       vips_cast(t[1], out, in->BandFmt, NULL)) {
     VIPS_UNREF(base);
     return 1;
