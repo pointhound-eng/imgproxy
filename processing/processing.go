@@ -27,6 +27,7 @@ func (p *Processor) mainPipeline() Pipeline {
 		p.rotateAndFlip,
 		p.cropToResult,
 		p.applyFilters,
+		p.applyColourMatrix,
 		p.applyBrightness,
 		p.extend,
 		p.extendAspectRatio,

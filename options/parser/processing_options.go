@@ -69,6 +69,8 @@ func (p *Parser) applyURLOption(
 		return p.applyPixelateOption(ctx, o, args)
 	case "brightness", "br":
 		return p.applyBrightnessOption(ctx, o, args)
+	case "colour_matrix", "cm":
+		return p.applyColourMatrixOption(ctx, o, args)
 	case "watermark", "wm":
 		return p.applyWatermarkOption(ctx, o, args)
 	case "strip_metadata", "sm":
